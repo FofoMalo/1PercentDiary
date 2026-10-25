@@ -1,6 +1,6 @@
 {
 	"name": "one-percent-diary",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Plugin Obsidian personnel : vision, objectifs et engagement quotidien de 1%",
 	"main": "main.js",
 	"private": true,
