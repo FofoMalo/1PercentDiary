@@ -215,3 +215,127 @@
 	color: var(--interactive-accent);
 	font-weight: var(--font-bold);
 }
+
+/*
+ * Mise en page « Carnet calme », inspirée des principes de Paul Tol.
+ * Couleurs issues du thème Obsidian : pas une reproduction des palettes Tol.
+ * Les libellés, coches et contours portent le sens même sans perception des couleurs.
+ */
+
+/* Cartes : fond discret, texte conservé à sa couleur de lecture. */
+.opd-slot,
+.opd-milestone,
+.opd-stat,
+.opd-reminder,
+.opd-recap {
+  box-sizing: border-box;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.opd-day-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 20px;
+  line-height: 1.6;
+}
+
+.opd-guide {
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: 8px;
+  background: var(--background-secondary);
+  padding: 12px 16px;
+  margin-bottom: 24px;
+}
+.opd-guide summary { line-height: 1.5; }
+.opd-guide p { line-height: 1.7; margin: 10px 0; }
+
+/* Repères qualitatifs : couleur + type de trait + intitulé existant.
+ * Les couleurs de thème varient : ces trois accents ne garantissent pas
+ * à eux seuls une distinction pour toutes les visions des couleurs.
+ */
+.opd-slot { margin-bottom: 16px; }
+.opd-slot-nn { border-inline-start: 4px solid var(--color-blue, var(--interactive-accent)); }
+.opd-slot-boost { border-inline-start: 4px dashed var(--color-purple, var(--interactive-accent)); }
+.opd-slot-bonus { border-inline-start: 4px dotted var(--color-cyan, var(--interactive-accent)); }
+.opd-slot-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.opd-slot-head strong { font-size: 1.08em; }
+.opd-slot-line {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 12px;
+  margin-top: 16px;
+}
+.opd-slot-line input[type='checkbox'] { grid-column: 1; margin: 0; }
+.opd-slot-line select { grid-column: 2 / -1; width: 100%; min-width: 0; }
+.opd-slot-line .opd-slot-text { grid-column: 2; width: 100%; min-width: 0; }
+.opd-slot-line .opd-bank-btn { grid-column: 3; }
+.opd-slot.is-done { background: var(--background-secondary); }
+.opd-why { margin-top: 12px; line-height: 1.6; font-style: normal; }
+.opd-hint { color: var(--text-muted); line-height: 1.6; margin-top: 10px; }
+
+/* Actions et saisie : focus visible, aucune animation nécessaire. */
+.opd-slot-line input[type='text'],
+.opd-slot-line select,
+.opd-week-cell input,
+.opd-wizard .opd-field input { min-height: 40px; }
+.opd-wizard .opd-textarea { min-height: 112px; padding: 12px; line-height: 1.7; resize: vertical; }
+.opd-field { margin: 22px 0; }
+.opd-desc { line-height: 1.6; }
+.opd-scale { gap: 8px; margin-top: 12px; }
+.opd-scale button { min-width: 40px; min-height: 40px; }
+.opd-scale button.is-selected { outline: 2px solid var(--text-normal); outline-offset: 2px; }
+.opd-slot :focus-visible,
+.opd-week :focus-visible,
+.opd-wizard :focus-visible,
+.opd-foot :focus-visible,
+.opd-milestone :focus-visible {
+  outline: 2px solid var(--text-normal);
+  outline-offset: 3px;
+}
+.opd-nav { gap: 12px; padding-top: 16px; border-top: 1px solid var(--background-modifier-border); }
+
+/* Chiffres : lecture stable, importance donnée au cumul. */
+.opd-stats { gap: 12px; margin: 20px 0; }
+.opd-stat { flex: 1 1 140px; background: var(--background-secondary); }
+.opd-stat-value { font-size: 2em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.opd-foot { gap: 12px 24px; padding: 16px 0; line-height: 1.6; align-items: center; }
+.opd-goal { padding: 12px 0; border-bottom: 1px solid var(--background-modifier-border); line-height: 1.7; }
+.opd-milestone { border-inline-start: 4px solid var(--interactive-accent); margin-bottom: 24px; }
+
+/* Cycle : jours vides neutres. Le CSS ne crée pas de données d'intensité. */
+.opd-grid { gap: 5px; margin: 20px 0; }
+.opd-cell { background: var(--background-secondary); border: 1px solid var(--background-modifier-border); border-radius: 3px; }
+.opd-cell.is-done { background: var(--interactive-accent); }
+.opd-cell.is-today { outline: 2px solid var(--text-normal); outline-offset: 2px; }
+.opd-cell.is-milestone { border-style: dashed; }
+
+/* Semaine : conserver les sept lignes et rendre les champs confortables.
+ * En panneau étroit, défilement horizontal plutôt que colonnes écrasées.
+ */
+.opd-week {
+  grid-template-columns: 88px repeat(var(--opd-cols, 3), minmax(150px, 1fr));
+  gap: 10px;
+  padding: 8px 4px 16px;
+  overflow-x: auto;
+  align-items: stretch;
+}
+.opd-week-goal { padding: 10px 0; line-height: 1.5; }
+.opd-week-day { display: flex; align-items: center; font-variant-numeric: tabular-nums; }
+.opd-week-day.is-today { text-decoration: underline; text-underline-offset: 4px; }
+.opd-week-cell input { min-width: 0; padding-inline: 10px; }
+.opd-week-cell.is-done input { padding-inline-end: 28px; }
+
+@media (max-width: 600px) {
+  .opd-slot, .opd-milestone, .opd-recap { padding: 14px; }
+  .opd-slot-line { grid-template-columns: 24px minmax(0, 1fr); }
+  .opd-slot-line .opd-slot-text { grid-column: 2; }
+  .opd-slot-line .opd-bank-btn { grid-column: 2; justify-self: start; }
+  .opd-scale { gap: 6px; }
+}
