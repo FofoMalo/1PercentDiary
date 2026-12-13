@@ -69,7 +69,7 @@ Propriétés principales (provisoires) :
 
 **Fait depuis** : bilans de jalon (note 1-10 par objectif, retour au pourquoi), vue du cycle, grille de la semaine, réserve alimentée depuis la note du jour.
 
-**Fait aussi** : revue de la semaine (totaux calculés, objectif sans pas signalé, clôture puis planification de la suivante), proposée par « Prochaine étape » le dimanche et tant que la semaine précédente n'est pas revue.
+**Fait aussi** : revue de la semaine (totaux calculés, objectif sans pas signalé, clôture puis planification de la suivante), accessible depuis la note du dimanche et par un lien vers la semaine précédente si elle reste à revoir. « Prochaine étape » ouvre toujours la journée après la vision et les objectifs, même sans plan de semaine.
 
 ## 6. Questions ouvertes
 

@@ -90,6 +90,16 @@ function drawDay(plugin: OnePercentDiary, el: HTMLElement, file: TFile): void {
 				void plugin.openWeek(cycle, date);
 			});
 		}
+		const previousDate = date.clone().subtract(7, "days");
+		const previousWeek = repo.file(repo.weekPath(previousDate));
+		if (previousWeek && !repo.reviewDone(previousWeek)) {
+			head.createSpan({ text: " · " });
+			const a = head.createEl("a", { text: "revoir la semaine précédente", href: "#" });
+			a.addEventListener("click", (e) => {
+				e.preventDefault();
+				void plugin.openReview(previousDate);
+			});
+		}
 	}
 
 	const pending = repo.pendingMilestone(cycle, n);

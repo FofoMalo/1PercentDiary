@@ -25,7 +25,7 @@ npm version patch      # ou minor : met à jour package.json, manifest.json, ver
 git push --follow-tags # le tag déclenche .github/workflows/release.yml, qui crée la release avec les 3 fichiers
 ```
 
-Pas de tests automatisés : on vérifie dans Obsidian (flatpak `md.obsidian.Obsidian`) en ouvrant `test-vault/` (ignoré par git), puis en rechargeant le plugin.
+Vérification de régression du parcours : `node scripts/check-navigation.mjs`. Pour le rendu et les interactions : on vérifie dans Obsidian (flatpak `md.obsidian.Obsidian`) en ouvrant `test-vault/` (ignoré par git), puis en rechargeant le plugin.
 
 ## Vault cible
 
@@ -33,7 +33,7 @@ Le vault réel est PersonalOS (`~/SynologyDrive/PersonalOS`) : **sans git**, syn
 
 ## Architecture
 
-- `src/main.ts` : enregistre les commandes, l'icône du ruban et les blocs de code. `nextStep()` fait le parcours guidé : vision, puis objectifs, puis note du jour.
+- `src/main.ts` : enregistre les commandes, l'icône du ruban et les blocs de code. `nextStep()` fait le parcours guidé : vision, puis objectifs, puis note du jour. Les revues et la planification hebdomadaire restent accessibles par liens et commandes, sans bloquer la journée.
 - `src/repository.ts` (`DiaryRepo`) : **seul** point d'accès aux notes. Chemins, lecture du frontmatter via `metadataCache`, écriture via `app.fileManager.processFrontMatter`.
 - `src/wizards/` : modales pas à pas (`VisionModal`, `GoalsModal`). `GoalsModal` ajuste le cycle en cours s'il existe, sinon en crée un qui commence aujourd'hui.
 - `src/ui/blocks.ts` : blocs de code ` ```1pct-jour``` ` (note du jour), ` ```1pct-semaine``` ` (grille de la semaine), ` ```1pct-revue``` ` (revue, dans la note de semaine) et ` ```1pct-cycle``` ` (note de cycle), insérés dans les notes générées. Chaque bloc est un `MarkdownRenderChild` qui se redessine sur `metadataCache.on("changed")` pour sa note. Les champs texte écrivent sur `change`, pas sur `input`, sinon la re-rendu ferait perdre le focus.

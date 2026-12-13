@@ -28,7 +28,7 @@ export default class OnePercentDiary extends Plugin {
 		this.addCommand({ id: "cycle", name: "Ouvrir le cycle en cours", callback: () => void this.openCycle() });
 	}
 
-	/** Le parcours guidé : vision, objectifs, revue en attente, plan de la semaine, puis la note du jour. */
+	/** Le parcours guidé ouvre la journée dès que la vision et les objectifs sont définis. */
 	async nextStep(): Promise<void> {
 		if (!this.repo.vision()) {
 			new VisionModal(this, () => void this.nextStep()).open();
@@ -36,24 +36,10 @@ export default class OnePercentDiary extends Plugin {
 		}
 		if (!this.repo.cycleAt(moment())) {
 			// Les notes tout juste créées ne sont pas encore indexées : on transmet le cycle.
-			new GoalsModal(this, (cycle, goals) => void this.openWeek(cycle, moment(), goals)).open();
+			new GoalsModal(this, (cycle, goals) => void this.openToday(cycle, goals)).open();
 			return;
 		}
-		// Revue de la semaine écoulée d'abord, puis celle de la semaine en cours le dimanche.
-		const lastWeek = this.repo.file(this.repo.weekPath(moment().subtract(7, "days")));
-		if (lastWeek && !this.repo.reviewDone(lastWeek)) {
-			await this.openReview(moment().subtract(7, "days"));
-			return;
-		}
-		const thisWeek = this.repo.file(this.repo.weekPath(moment()));
-		if (thisWeek && moment().isoWeekday() === 7 && !this.repo.reviewDone(thisWeek)) {
-			await this.openReview();
-			return;
-		}
-		if (!thisWeek) {
-			await this.openWeek();
-			return;
-		}
+		// La revue et la planification sont accessibles depuis la journée, sans la bloquer.
 		await this.openToday();
 	}
 
